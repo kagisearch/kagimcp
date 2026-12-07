@@ -434,6 +434,7 @@ _SEARCH_DESCRIPTION = (
 
 
 @mcp.tool(
+    title="Search with Kagi",
     description=_SEARCH_DESCRIPTION,
     annotations=ToolAnnotations(readOnlyHint=True),
     output_schema=None,
@@ -589,7 +590,11 @@ def kagi_search_fetch(
     return json.dumps(results, ensure_ascii=False, separators=(",", ":"))
 
 
-@mcp.tool(annotations=ToolAnnotations(readOnlyHint=True), output_schema=None)
+@mcp.tool(
+    title="Extract page content",
+    annotations=ToolAnnotations(readOnlyHint=True),
+    output_schema=None,
+)
 def kagi_extract(
     url: str = Field(description="The HTTPS URL of the page to extract content from."),
 ) -> str:
